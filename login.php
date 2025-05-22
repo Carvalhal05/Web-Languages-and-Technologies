@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.php" class="voltar">Voltar</a>
+    <div class="box">
+        <form action="textlogin.php" method="POST">
+            <fieldset>
+                <legend><b>Login</b></legend>
+                <br>
+                <br>
+                <div class="inputBox">
+                    <input type="text" name="email" id="email" class="inputUser" required>
+                    <label for="email" class="labelInput">Email</label>
+                </div>
+                <br>
+                <br>
+                <div class="inputBox">
+                    <input type="password" name="password" id="password" class="inputUser" required>
+                    <label for="password" class="labelInput">Password</label>
+                </div>
+                <br>
+                <br>
+                <input type="submit" name="submit" id="submit" value="Enviar">
+            </fieldset>
+        </form>
+</body>
+</html>
