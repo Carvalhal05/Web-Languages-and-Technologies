@@ -24,6 +24,8 @@
         ':password' => $hashed_password,
         ':role' => $role
         ]);
+        header("Location: index.php");
+        exit();
     }
 ?>
 <!DOCTYPE html>
@@ -31,15 +33,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro</title>
+    <title>Criar Conta</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a href="index.php" class="voltar">Voltar</a>
+    <a href="index.php" class="voltar">&#8592;</a>
     <div class="box">
         <form action="cadastro.php" method="POST">
             <fieldset>
-                <legend><b>Cadastro de clientes</b></legend>
+                <legend><b>Criar Conta</b></legend>
                 <br>
                 <br>
                 <div class="inputBox">
@@ -65,17 +67,14 @@
                     <label for="password" class="labelInput">Password</label>
                 </div>
                 <p>Role:</p>
-                <input type="radio" name="role" id="Client" value="Client" required>
-                <label for="Client">Client</label>
-                <br>
-                <input type="radio" name="role" id="Freelancer" value="Freelancer" required>
-                <label for="Freelancer">Freelancer</label>
+                <input type="radio" name="role" id="Client/Freelancer" value="Client/Freelancer" required>
+                <label for="Client/Freelancer">Client/Freelancer</label>
                 <br>
                 <input type="radio" name="role" id="Admin" value="Admin" required>
                 <label for="Admin">Admin</label>
                 <br>
                 <br>
-                <input type="submit" name="submit" id="submit">
+                <input type="submit" name="submit" id="submit" value="Enviar">
             </fieldset>
         </form>
     </div>

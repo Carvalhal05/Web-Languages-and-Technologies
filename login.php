@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a href="index.php" class="voltar">Voltar</a>
+    <a href="index.php" class="voltar">&#8592;</a>
     <div class="box">
         <form action="textlogin.php" method="POST">
             <fieldset>
