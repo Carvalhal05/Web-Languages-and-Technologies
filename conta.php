@@ -21,7 +21,7 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a href="index.php" class="voltar">Voltar</a>
+    <a href="index.php" class="voltar">&#8592;</a>
     <div class="box">
         <fieldset>
             <legend><b>Perfil</b></legend>
@@ -45,8 +45,8 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
                 <br>
                 <p><?= htmlspecialchars($user['email']) ?></p>
             </div>
-            <form action="updatePerfil.php" method="get">
-                <input type="submit" value="Editar">
+            <form action="updatePerfil.php" class= "editar" method="get">
+                <input type="submit" class="buttonSubmit" value="Editar">
             </form>
         </fieldset>
     </div>

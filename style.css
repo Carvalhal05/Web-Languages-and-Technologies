@@ -76,7 +76,7 @@ legend{
     color: #c79e00;
 }
 
-#submit{
+.buttonSubmit{
     background-color: #f3c652;
     color: #4b3c00;
     width: 100%;
@@ -88,7 +88,7 @@ legend{
     transition: background-color 0.3s;
 }
 
-#submit:hover{
+.buttonSubmit:hover{
     background-color: #eea60a;
     color: black;
 }
@@ -113,8 +113,8 @@ legend{
 
 }
 
-.botaoEditar {
-    background-color: #ffcabc;
+.editar {
+    background-color: white;
     color: #541a47;
     width: 100%;
     border: none;
@@ -123,7 +123,14 @@ legend{
     border-radius: 10px;
     cursor: pointer;
 }
-.botaoEditar:hover {
-    background-color: #cd8b79;
-    color: #3e1034;
+
+.inputBox p{
+    padding-right: 5px;
+    padding-left: 4px;
+    padding-top: 17px;
+    padding-bottom: 2px;
+    font-size: 17px;
+    color: #4b3c00;
+    border-bottom: 2px solid #a88a00;
+
 }

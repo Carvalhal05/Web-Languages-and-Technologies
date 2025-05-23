@@ -26,7 +26,7 @@
                 </div>
                 <br>
                 <br>
-                <input type="submit" name="submit" id="submit" value="Enviar">
+                <input type="submit" name="submit" id="submit" class="buttonSubmit" value="Enviar">
             </fieldset>
         </form>
 </body>

@@ -54,11 +54,11 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro</title>
+    <title>Editar Perfil</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a href= "conta.php" class="voltar">Voltar</a>
+    <a href= "conta.php" class="voltar">&#8592;</a>
     <div class="box">
         <form action="updatePerfil.php" method="POST">
             <fieldset>
@@ -88,7 +88,7 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
                     <label for="password" class="labelInput">Password</label>
                 </div>
                 <br>
-                <input type="submit" name="submit" id="submit" value="Salvar">
+                <input type="submit" name="submit" id="submit" class="buttonSubmit" value="Guardar">
             </fieldset>
         </form>
     </div>

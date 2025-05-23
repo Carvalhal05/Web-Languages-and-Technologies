@@ -8,35 +8,43 @@ CREATE TABLE Users (
 );
 
 CREATE TABLE Categories (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE Status (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT UNIQUE NOT NULL
 );
 
 CREATE TABLE Services (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
     description TEXT NOT NULL,
     category_id INTEGER NOT NULL,
     price DECIMAL(10,2) NOT NULL,
     delivery_time INTEGER NOT NULL,
     freelancer_id INTEGER NOT NULL,
-    status TEXT CHECK(status IN ('active', 'completed', 'pending')) NOT NULL,
+    status_id INTEGER NOT NULL,
     FOREIGN KEY (category_id) REFERENCES Categories(id),
-    FOREIGN KEY (freelancer_id) REFERENCES Users(id)
+    FOREIGN KEY (freelancer_id) REFERENCES Users(id),
+    FOREIGN KEY (status_id) REFERENCES Status(id)
+
 );
 
 CREATE TABLE Orders (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     client_id INTEGER NOT NULL,
     service_id INTEGER NOT NULL,
-    status TEXT CHECK(status IN ('pending', 'completed', 'canceled')) NOT NULL,
+    status_id INTEGER NOT NULL,
     order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (status_id) REFERENCES Status(id),
     FOREIGN KEY (client_id) REFERENCES Users(id),
     FOREIGN KEY (service_id) REFERENCES Services(id)
 );
 
 CREATE TABLE Reviews (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     service_id INTEGER NOT NULL,
     client_id INTEGER NOT NULL,
     rating INTEGER CHECK(rating BETWEEN 1 AND 5) NOT NULL,
@@ -47,7 +55,7 @@ CREATE TABLE Reviews (
 );
 
 CREATE TABLE Messages (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     sender_id INTEGER NOT NULL,
     receiver_id INTEGER NOT NULL,
     message_text TEXT NOT NULL,
