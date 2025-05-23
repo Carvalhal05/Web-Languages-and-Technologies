@@ -8,23 +8,21 @@
         $email = $_POST['email'];
         $password = $_POST['password'];
 
-        $sql = "SELECT * FROM Users WHERE email = :email AND password = :password";
-        $sql_username = "SELECT username FROM Users WHERE email = :email AND password = :password";
-        $stmt = $db->prepare($sql);
-        $stmt->execute([
-        ':email' => $email,
-        ':password' => $password
-        ]);
-        $result = $stmt->fetch(PDO::FETCH_ASSOC);
-        $_SESSION['usuario_nome'] = $email;
-        if ($result) {
+        $stmt = $db->prepare("SELECT id, username, name, password FROM Users WHERE email = :email");
+        $stmt->execute([':email' => $email]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($user && password_verify($password, $user['password'])) {
         //Acessa o sistema
-            $_SESSION['email'] = $email;
-            //$_SESSION['password'] = $password;
+            $_SESSION['user_id']= $user['id'];
+            $_SESSION['email']= $email;
+            $_SESSION['username']= $user['username'];
+            $_SESSION['user_name']= $user['name'];
+            header('Location: home.php');
         } else {
             $_SESSION['email'] = $email;
             $_SESSION['password'] = $password;
-            header('Location: index.php');//Não acessa o sistema
+            header('Location: login.php');//Não acessa o sistema
             exit;
         }
     }else{
