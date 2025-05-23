@@ -1,0 +1,54 @@
+<?php
+session_start();
+include_once('register.php');
+
+if (!isset($_SESSION['email'])) {
+    header('Location: login.php');
+    exit();
+}
+
+
+$stmt = $db->prepare("SELECT username, name, email FROM Users WHERE email = :email");
+$stmt->execute([':email' => $_SESSION['email']]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conta</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.php" class="voltar">Voltar</a>
+    <div class="box">
+        <fieldset>
+            <legend><b>Perfil</b></legend>
+            <br>
+            <div class="inputBox">
+                <label for="username" class="labelInput">Username:</label>
+                <br>
+                <p><?= htmlspecialchars($user['username']) ?></p>
+            </div>
+            <br>
+            <br>
+            <div class="inputBox">
+                <label for="name" class="labelInput">Nome Completo:</label>
+                <br>
+                <p><?= htmlspecialchars($user['name']) ?></p>
+            </div>
+            <br>
+            <br>
+            <div class="inputBox">
+                <label for="email" class="labelInput">Email:</label>
+                <br>
+                <p><?= htmlspecialchars($user['email']) ?></p>
+            </div>
+            <form action="updatePerfil.php" method="get">
+                <input type="submit" value="Editar">
+            </form>
+        </fieldset>
+    </div>
+</body>
+</html>
