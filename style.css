@@ -90,7 +90,7 @@ legend{
 
 #submit:hover{
     background-color: #eea60a;
-    color: #fff;
+    color: black;
 }
 
 .voltar{
@@ -109,6 +109,6 @@ legend{
 
 .voltar:hover{
     background-color: #f3c652;
-    color:white;
+    color:black;
 
 }
