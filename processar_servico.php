@@ -2,7 +2,7 @@
 session_start();
 include_once('register.php');
 
-if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'Freelancer'){
+if(!isset($_SESSION['user_id']) || $_SESSION['is_freelancer'] != 1){
     header("Location: login.php");
     exit();
 }
@@ -12,7 +12,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                         VALUES(:title, :description, :category_id, :price, :delivery_time, :freelancer_id)");
 
 
-    $stmt->excute([
+    $stmt->execute([
         ':title' => $_POST['title'],
         ':description' => $_POST['description'],
         ':category_id' => $_POST['category_id'],

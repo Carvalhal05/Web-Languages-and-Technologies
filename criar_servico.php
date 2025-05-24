@@ -3,7 +3,7 @@
 session_start();
 include_once('register.php');
 
-if(!isset($_SESSION['user_id']) || $_SESSION['role'] != 'Freelancer'){
+if(!isset($_SESSION['user_id']) || $_SESSION['is_freelancer'] != 1){
     header("Location: login.php");
     exit();
 }
@@ -23,7 +23,7 @@ $categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </head>
 
     <body>
-        <a href="freelancer_servicos.php" class="voltar">Voltar aos meus serviços</a>
+        <a href="meus_servicos.php" class="voltar">&#8592;</a>
 
         <div class="box">
             <form action="processar_servico.php" method="POST" enctype="multipart/form-data">
@@ -41,7 +41,7 @@ $categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     </div>
 
                     <div class="inputBox">
-                        <label class="labelInput">Categoria</label>
+                        <label class="labelStatic">Categoria</label>
                         <select name="category_id" required>
                             <option value="">Escolhe uma categoria</option>
                             <?php foreach ($categorias as $cat): ?>
@@ -60,7 +60,7 @@ $categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <label class="labelInput">Prazo (dias)</label>
                     </div>
 
-                    <input type="submit" id="submit" value="Criar Serviço">
+                    <input type="submit" id="submit" class="buttonSubmit" value="Criar Serviço">
                 </fieldset>
             </form>
 

@@ -19,8 +19,15 @@
         <?php if (isset($_SESSION['user_name'])): ?>
             <span>Olá, <?= htmlspecialchars($_SESSION['user_name']); ?>!</span>
             <a class="link" href="conta.php">Meus Dados</a>
-            <a class="link" href="criar_servico.php"> Novo Serviço</a>
+
+            <?php if (isset($_SESSION['is_freelancer']) && $_SESSION['is_freelancer'] == 1): ?>
+                <a class="link" href="meus_servicos.php"> Meus Serviços</a>
+            <?php else: ?>
+                <a class="link" href="tornar_freelancer.php"> Torna-te Freelancer</a>
+            <?php endif; ?>
+
             <a class="link" href="logout.php">Sair</a>
+
         <?php else: ?>
             <a class="link" href="cadastro.php">Cadastre-se</a>
             <a class="link" href="login.php">Login</a>
