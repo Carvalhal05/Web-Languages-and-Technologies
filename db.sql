@@ -3,7 +3,9 @@ CREATE TABLE Users (
     username TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL
+    password TEXT NOT NULL,
+    is_freelancer BOOLEAN DEFAULT 0,
+    is_admin BOOLEAN DEFAULT 0
 );
 
 CREATE TABLE Categories (
@@ -59,6 +61,3 @@ CREATE TABLE Messages (
     FOREIGN KEY (sender_id) REFERENCES Users(id),
     FOREIGN KEY (receiver_id) REFERENCES Users(id)
 );
-
-ALTER TABLE Users ADD COLUMN is_freelancer BOOLEAN DEFAULT 0;
-ALTER TABLE Users ADD COLUMN is_admin BOOLEAN DEFAULT 0;
