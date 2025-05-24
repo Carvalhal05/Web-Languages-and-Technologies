@@ -27,6 +27,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Criar Conta</title>
+    <link rel="icon" type="image/jpg" href="logo.jpg">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -61,7 +62,7 @@
                 </div>
                 <br>
                 <br>
-                <input type="submit" name="submit" id="submit" value="Enviar">
+                <input type="submit" name="submit" id="submit" class="buttonSubmit" value="Enviar">
             </fieldset>
         </form>
     </div>

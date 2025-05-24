@@ -3,8 +3,7 @@ CREATE TABLE Users (
     username TEXT NOT NULL UNIQUE,
     name TEXT NOT NULL,
     email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL,
-    role TEXT NOT NULL DEFAULT 'Client'
+    password TEXT NOT NULL
 );
 
 CREATE TABLE Categories (
@@ -14,7 +13,7 @@ CREATE TABLE Categories (
 
 CREATE TABLE Status (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT UNIQUE NOT NULL
+    name TEXT UNIQUE NOT NULL DEFAULT 'Pendente'
 );
 
 CREATE TABLE Services (
@@ -25,11 +24,8 @@ CREATE TABLE Services (
     price DECIMAL(10,2) NOT NULL,
     delivery_time INTEGER NOT NULL,
     freelancer_id INTEGER NOT NULL,
-    status_id INTEGER NOT NULL,
     FOREIGN KEY (category_id) REFERENCES Categories(id),
-    FOREIGN KEY (freelancer_id) REFERENCES Users(id),
-    FOREIGN KEY (status_id) REFERENCES Status(id)
-
+    FOREIGN KEY (freelancer_id) REFERENCES Users(id)
 );
 
 CREATE TABLE Orders (
@@ -63,3 +59,6 @@ CREATE TABLE Messages (
     FOREIGN KEY (sender_id) REFERENCES Users(id),
     FOREIGN KEY (receiver_id) REFERENCES Users(id)
 );
+
+ALTER TABLE Users ADD COLUMN is_freelancer BOOLEAN DEFAULT 0;
+ALTER TABLE Users ADD COLUMN is_admin BOOLEAN DEFAULT 0;
