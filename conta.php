@@ -21,7 +21,7 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <a href="index.php" class="voltar">&#8592;</a>
+    <a href="home.php" class="voltar">&#8592;</a>
     <div class="box">
         <fieldset>
             <legend><b>Perfil</b></legend>

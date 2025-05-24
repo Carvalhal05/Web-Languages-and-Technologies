@@ -8,7 +8,7 @@
         $email = $_POST['email'];
         $password = $_POST['password'];
 
-        $stmt = $db->prepare("SELECT id, username, name, password FROM Users WHERE email = :email");
+        $stmt = $db->prepare("SELECT id, username, name, password , is_freelancer, is_admin FROM Users WHERE email = :email");
         $stmt->execute([':email' => $email]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -18,6 +18,9 @@
             $_SESSION['email']= $email;
             $_SESSION['username']= $user['username'];
             $_SESSION['user_name']= $user['name'];
+
+            $_SESSION['is_freelancer']= $user['is_freelancer'];
+            $_SESSION['is_admin']= $user['is_admin'];
             header('Location: home.php');
         } else {
             $_SESSION['email'] = $email;
