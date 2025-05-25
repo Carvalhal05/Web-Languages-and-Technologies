@@ -27,7 +27,26 @@ $stmt = $db->query("SELECT id, name FROM Categories");
 $categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
-    $stmt = $stmt = $db->prepare("UPDATE Services SET title = :title, description = :description, category_id = :category_id, price = :price, delivery_time = :delivery_time
+
+    if(isset($_FILES['media']) && $_FILES['media']['error'] === UPLOAD_ERR_OK){
+
+        $media_directory = 'uploads/';
+    
+        $file_temp_path = $_FILES['media']['tmp_name'];
+        $file_name = basename($_FILES['media']['name']);
+        $name_unique = uniqid() . '_' . $file_name; 
+        $new_path = $media_directory . $name_unique;
+
+        if(move_uploaded_file($file_temp_path, $new_path)){
+            if($mediaPath && file_exists($mediaPath)){
+                unlink($mediaPath);
+            }
+            $mediaPath = $$new_path;
+        }
+    }
+
+
+    $stmt = $stmt = $db->prepare("UPDATE Services SET title = :title, description = :description, category_id = :category_id, price = :price, delivery_time = :delivery_time, media_path = :media_path
     WHERE id = :id AND freelancer_id = :freelancer_id");
     $stmt->execute([
         ':title' => $_POST['title'],
@@ -35,6 +54,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         ':category_id' => $_POST['category_id'],
         ':price' => $_POST['price'],
         ':delivery_time' => $_POST['delivery_time'],
+        ':media_path' => $mediaPath,
         ':id' => $id,
         ':freelancer_id' => $_SESSION['user_id']
     ]);
@@ -89,6 +109,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
                     <div class="inputBox">
                         <input type="number" name="delivery_time" class="inputUser" required value="<?= htmlspecialchars($servico['delivery_time']) ?>">
                         <label class="labelInput">Prazo (dias)</label>
+                    </div>
+
+                    <div class="inputBox">
+                        <label class="labelStatic">Nova Imagem ou Vídeo</label>
+                        <input type="file" name="media" accept="image/*,video/*">
                     </div>
 
                     <input type="submit" id="submit" class="buttonSubmit" value="Atualizar Serviço">

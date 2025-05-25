@@ -7,6 +7,8 @@
         <link rel="icon" type="image/jpg" href="logo.jpg">
         <title>Art Space</title>
         <link rel="stylesheet" href="style_home_page.css">
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <?php
     }
 ?>
@@ -16,19 +18,22 @@
 ?>
         <div class="topo">
         <h1>ArtSpace</h1>
+
         <?php if (isset($_SESSION['user_name'])): ?>
-            <span>Olá, <?= htmlspecialchars($_SESSION['user_name']); ?>!</span>
-            <a href="home.php">Home</a>
-            <a class="link" href="carrinho.php">Carrinho</a>
-            <a class="link" href="pedidos_clientes.php">Histórico</a>
+
+            <a class="link" href="home.php"><i class="fas fa-home"></i></a>
+
             <?php if (isset($_SESSION['is_freelancer']) && $_SESSION['is_freelancer'] == 1): ?>
-                <a class="link" href="conta.php">Meus Dados</a>
                 <a class="link" href="meus_servicos.php">Freelancer</a>
+
             <?php else: ?>
                 <a class="link" href="tornar_freelancer.php">Freelancer</a>
             <?php endif; ?>
 
-            <a class="link" href="logout.php">Sair</a>
+            <a class="link" href="pedidos_clientes.php">Histórico</a>
+            <a class="link" href="carrinho.php"><i class="fas fa-shopping-cart"></i></a>
+            <a class="link" href="conta.php"><i class="fas fa-user"></i></a>
+            <a class="link" href="logout.php"><i class="fas fa-sign-out-alt"></i></a>
 
         <?php else: ?>
             <a class="link" href="cadastro.php">Cadastre-se</a>

@@ -51,13 +51,18 @@ $categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     </div>
 
                     <div class="inputBox">
-                        <input type="number" step="10" name="price" class="inputUser" required>
+                        <input type="number" step="10" name="price" class="inputUser" placeholder=" " required>
                         <label class="labelInput">Preço (€)</label>
                     </div>
 
                     <div class="inputBox">
-                        <input type="number" name="delivery_time" class="inputUser" required>
+                        <input type="number" name="delivery_time" class="inputUser" placeholder=" " required>
                         <label class="labelInput">Prazo (dias)</label>
+                    </div>
+
+                    <div class="inputBox">
+                        <label class="labelStatic">Imagem ou Vídeo</label>
+                        <input type="file" name="media" accept="image/*,video/*">
                     </div>
 
                     <input type="submit" id="submit" class="buttonSubmit" value="Criar Serviço">

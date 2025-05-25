@@ -26,6 +26,7 @@ CREATE TABLE Services (
     price DECIMAL(10,2) NOT NULL,
     delivery_time INTEGER NOT NULL,
     freelancer_id INTEGER NOT NULL,
+    media_path TEXT,
     FOREIGN KEY (category_id) REFERENCES Categories(id),
     FOREIGN KEY (freelancer_id) REFERENCES Users(id)
 );

@@ -71,15 +71,15 @@ legend{
 
 
 .inputUser:focus ~.labelInput,
-.inputUser:valid ~.labelInput{
+.inputUser:not(:placeholder-shown) ~.labelInput{
     top: -10px;
     font-size: 12px;
     color: #c79e00;
 }
 
 .labelStatic {
-    font-size: 15px;
-    color: #888;
+    font-size: 0.9em;
+    color: #c79e00;
     display: block;
     margin-bottom: 5px;
     padding-left: 5px;
