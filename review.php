@@ -2,24 +2,27 @@
     session_start();
     include_once('register.php');
     include_once('funcoes.php');
-    if (!isset($_SESSION['user_id'])) {
-        header('Location: login.php');
-        exit;
-    }
 
     $user_id = $_SESSION['user_id'];
-    $order_id = $_GET['order_id'];
+    $order_id = $_GET['order_id'] ?? null;
+
+    $service_id = $service['service_id'];
+
+    $stmt = $db->prepare("SELECT service_id FROM Orders WHERE id = :order_id AND client_id = :client_id");
+    $stmt->execute([':order_id' => $order_id, ':client_id' => $user_id]);
+    $service = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    $user_id = $_SESSION['user_id'];
+    $service_id = $_GET['order_id'];
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $rating =$_POST['rating'];
-    $review_text = trim($_POST['review_text']);
-
-    if (salvar_avaliacao($db, $order_id, $user_id, $rating, $review_text)) {
-        header('Location: pedidos_cliente.php');
-        exit;
-    } 
-
-}
+        $rating = $_POST['rating'];
+        $review_text = trim($_POST['review_text']);
+        if (salvar_avaliacao($db, $service_id, $user_id, $rating, $review_text)) {
+            header('Location: pedidos_clientes.php');
+            exit;
+        }
+    }
 ?>
 
 <!DOCTYPE html>
@@ -30,7 +33,7 @@
     <?php head_pages(); ?>
 </head>
 <body>
-    <h1>Enviar Avaliação para Pedido #<?= htmlspecialchars($order_id) ?></h1>
+    <h1>Enviar Avaliação para Pedido #<?= htmlspecialchars($service_id) ?></h1>
 
     <form method="POST" action="">
         <label for="rating">Avaliação (1 a 5 estrelas):</label>

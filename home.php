@@ -59,7 +59,7 @@
             <?php foreach($services as $service): ?>  
 
                 <article class="product">
-                    <?php if (!empty($service['media_path'])): ?>
+                    <?php if (!empty($service['media'])): ?>
 
                         <img src="<?= htmlspecialchars($service['media']) ?>" alt="<?= htmlspecialchars($service['title']) ?>" style="max-width: 200px;">
                     <?php endif; ?>

@@ -17,7 +17,7 @@
         ':email' => $email,
         ':password' => $hashed_password,
         ]);
-        header("Location: index.php");
+        header("Location: login.php");
         exit();
     }
     $q = isset($_GET['q']) ? '?q=' . urlencode($_GET['q']) : '';

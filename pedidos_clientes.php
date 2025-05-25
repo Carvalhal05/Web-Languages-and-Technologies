@@ -21,11 +21,12 @@
         <meta charset="UTF-8">
         <title>Lista de Pedidos</title>
         <?php head_pages(); ?>
+        <link rel="stylesheet" href="pedidos_clientes.css"> 
     </head>
     <body>
         <?php login(); ?>
+        <br>
         <h1>Todos os Pedidos</h1>
-
         <form method="GET" action="">
             <label for="status">Escolher Status:</label>
             <select name="status" id="status" onchange="this.form.submit()">
@@ -34,7 +35,6 @@
                 <option value="finalizado" <?php if ($status === 'Finalizado') echo 'selected'; ?>>Finalizado</option>
             </select>
         </form>
-
         <?php foreach ($pedidos as $pedido): ?>
             <div class="pedido">
                 <p><strong>ID do Pedido:</strong> <?= htmlspecialchars($pedido['id']) ?></p>
@@ -45,7 +45,6 @@
                 <?php if ($pedido['status'] === 'Finalizado'): ?>
                     <a href="review.php?order_id=<?= urlencode($pedido['id']) ?>">Fazer avaliação</a>
                 <?php endif; ?>
-                <hr>
             </div>
         <?php endforeach; ?>
     </body>

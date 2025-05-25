@@ -77,7 +77,7 @@
             FROM Services
             JOIN Categories ON Services.category_id = Categories.id
             JOIN Users ON Services.freelancer_id = Users.id
-            LEFT JOIN Reviews ON Reviews.order_id = Services.id
+            LEFT JOIN Reviews ON Reviews.service_id = Services.id
             GROUP BY Services.id
             ");
         $stmt->execute();
@@ -95,11 +95,11 @@
 
         $sql = "
             SELECT Services.*, Categories.name AS category_name, Users.name AS freelancer_name, Services.media_path as media,
-            ROUND(Reviews.rating) AS avg_rating
+            ROUND(AVG(Reviews.rating),1) AS avg_rating
             FROM Services
             JOIN Categories ON Services.category_id = Categories.id
             JOIN Users ON Services.freelancer_id = Users.id
-            LEFT JOIN Orders ON Reviews.order_id = Orders.id
+            LEFT JOIN Reviews ON Reviews.service_id = Services.id
             WHERE 1=1
         ";
 
@@ -121,7 +121,7 @@
         $sql .= " GROUP BY Services.id";
         
          if (is_numeric($rating)) {
-            $sql .= " HAVING (avg_rating IS NOT NULL AND avg_rating >= :rating";
+            $sql .= " HAVING avg_rating IS NOT NULL AND avg_rating >= :rating";
         }
 
         $stmt = $db->prepare($sql);
@@ -175,9 +175,9 @@
 
 <?php
 
-    function salvar_avaliacao(PDO $db, int $order_id, int $user_id, ?int $rating, ?string $review_text) {
-        $stmt = $db->prepare("INSERT INTO Reviews (order_id, client_id, rating, review_text) VALUES (:order_id, :client_id, :rating, :review_text)");
-        return $stmt->execute([':order_id' => $order_id, ':client_id' => $user_id, ':rating' => $rating, ':review_text' => $review_text,]);
-    }
+    function salvar_avaliacao(PDO $db, int $service_id, int $client_id, ?int $rating, ?string $review_text) {
+        $stmt = $db->prepare("INSERT INTO Reviews (service_id, client_id, rating, review_text) VALUES (:service_id, :client_id, :rating, :review_text)");
+        return $stmt->execute([':service_id' => $service_id,':client_id' => $client_id,':rating' => $rating,':review_text' => $review_text,]);
+}
 
 ?>

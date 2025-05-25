@@ -1,14 +1,19 @@
 <?php 
 session_start();
 include_once('register.php');
-include_once('funções.php');
+include_once('funcoes.php');
 
 if (!isset($_SESSION['user_id']) || $_SESSION['is_freelancer'] != 1) {
     header("Location: login.php");
     exit();
 }
 
-$stmt = $db->prepare("SELECT * FROM Services WHERE freelancer_id = :id");
+$stmt = $db->prepare("
+        SELECT Services.*, Categories.name AS category_name
+        FROM Services
+        JOIN Categories ON Services.category_id = Categories.id
+        WHERE freelancer_id = :id
+    ");
 $stmt->execute([':id' => $_SESSION['user_id']]);
 $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
@@ -35,7 +40,7 @@ $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         <p><strong>Título: </strong><?= htmlspecialchars($servico['title']) ?> </p>
                         <p><strong>Descrição: </strong><?= htmlspecialchars($servico['description'])?> </p>
                         <p><strong>Preço: </strong><?= number_format($servico['price'],2, ',','.')?> €</p>
-                        <p><strong>Categoria: </strong> <?= htmlspecialchars($service['category_name']) ?></p>
+                        <p><strong>Categoria: </strong> <?= htmlspecialchars($servico['category_name']) ?></p>
                         <p><strong>Prazo Limite: </strong><?= htmlspecialchars($servico['delivery_time'])?> dias</p>
 
                         <div style="actions">
