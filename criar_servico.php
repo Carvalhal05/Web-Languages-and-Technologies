@@ -51,7 +51,7 @@ $categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     </div>
 
                     <div class="inputBox">
-                        <input type="number" step="0.01" name="price" class="inputUser" required>
+                        <input type="number" step="10" name="price" class="inputUser" required>
                         <label class="labelInput">Preço (€)</label>
                     </div>
 

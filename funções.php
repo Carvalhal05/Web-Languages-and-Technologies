@@ -18,16 +18,16 @@
         <h1>ArtSpace</h1>
         <?php if (isset($_SESSION['user_name'])): ?>
             <span>Olá, <?= htmlspecialchars($_SESSION['user_name']); ?>!</span>
-            <a class="link" href="conta.php">Meus Dados</a>
-
+            <a href="home.php">Home</a>
+            <a class="link" href="carrinho.php">Carrinho</a>
+            <a class="link" href="pedidos_clientes.php">Histórico</a>
             <?php if (isset($_SESSION['is_freelancer']) && $_SESSION['is_freelancer'] == 1): ?>
-                <a class="link" href="meus_servicos.php"> Meus Serviços</a>
+                <a class="link" href="conta.php">Meus Dados</a>
+                <a class="link" href="meus_servicos.php">Freelancer</a>
             <?php else: ?>
-                <a class="link" href="tornar_freelancer.php"> Torna-te Freelancer</a>
+                <a class="link" href="tornar_freelancer.php">Freelancer</a>
             <?php endif; ?>
 
-            <a class="link" href="carrinho.php">Carrinho</a>
-            <a class="link" href="pedidos_cliente.php">Histórico</a>
             <a class="link" href="logout.php">Sair</a>
 
         <?php else: ?>
@@ -38,32 +38,6 @@
 <?php
     }
 ?>
-
-<?php //NAV BAR
-    function mostrar_serviços(PDO $db, ?string $categoria = null): array {
-    if ($categoria) {
-        $stmt = $db->prepare("
-            SELECT Services.*, Categories.name AS category_name, Users.name AS freelancer_name
-            FROM Services
-            JOIN Categories ON Services.category_id = Categories.id
-            JOIN Users ON Services.freelancer_id = Users.id
-            WHERE Categories.name = :categoria
-        ");
-        $stmt->bindParam(':categoria', $categoria);
-        $stmt->execute();
-    } else {
-        $stmt = $db->query("
-            SELECT Services.*, Categories.name AS category_name, Users.name AS freelancer_name
-            FROM Services
-            JOIN Categories ON Services.category_id = Categories.id
-            JOIN Users ON Services.freelancer_id = Users.id
-        ");
-    }
-
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
-?>
-
 
 <?php
 
@@ -140,36 +114,34 @@
 
 <?php
 
-    function pedidos_clientes(PDO $db, ?int  $status_id=null){
+    function pedidos_clientes(PDO $db, int $client_id, ?int  $status_id=null){
         $sql ="
-                SELECT Orders.id AS id, Orders.order_date AS date, Users.name AS name, Services.title AS title, Services.price AS price,Status.name AS status
+                SELECT Orders.id AS id, Orders.order_date AS date, freelancer.name AS name, Services.title AS title, Services.price AS price,Status.name AS status
                 FROM Orders
-                JOIN Users ON Orders.client_id = Users.id
                 JOIN Services ON Orders.service_id = Services.id
+                JOIN Users AS freelancer ON Services.freelancer_id = freelancer.id
                 JOIN Status ON Orders.status_id = Status.id
+                WHERE Orders.client_id = :client_id
             ";
         if ($status_id !== null) {
-            $sql .= " WHERE Orders.status_id = :status";
-            $sql .= " ORDER BY Orders.order_date DESC";
-            $stmt = $db->prepare($sql);
-            $stmt->bindParam(':status', $status_id, PDO::PARAM_INT);
-        }else{
-            $stmt = $db->prepare($sql);
+        $sql .= " AND Orders.status_id = :status";
         }
-        $stmt->execute();
-        return $stmt->fetchAll();
+        $sql .= " ORDER BY Orders.order_date DESC";
+        $stmt = $db->prepare($sql);
+        $stmt->bindParam(':client_id', $client_id, PDO::PARAM_INT);
+        if ($status_id !== null) {
+            $stmt->bindParam(':status', $status_id, PDO::PARAM_INT);
+        }
+            $stmt->execute();
+            return $stmt->fetchAll();
     }
-
-
 ?>
 
 <?php
 
     function salvar_avaliacao(PDO $db, int $order_id, int $user_id, ?int $rating, ?string $review_text) {
-
-    $stmt = $db->prepare("INSERT INTO Reviews (order_id, client_id, rating, review_text) VALUES (:order_id, :client_id, :rating, :review_text)");
-    return $stmt->execute([':order_id' => $order_id, ':client_id' => $user_id, ':rating' => $rating, ':review_text' => $review_text,]);
-
+        $stmt = $db->prepare("INSERT INTO Reviews (order_id, client_id, rating, review_text) VALUES (:order_id, :client_id, :rating, :review_text)");
+        return $stmt->execute([':order_id' => $order_id, ':client_id' => $user_id, ':rating' => $rating, ':review_text' => $review_text,]);
     }
 
 ?>

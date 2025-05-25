@@ -13,20 +13,7 @@
 </head>
 <body>
     <?php login(); ?>
-
-    <div class="conteudo">
-        <nav class="barra">
-            <ul>
-                <li><a href="">Fotografia e Vídeo</a></li>
-                <li><a href="">Edição</a></li>
-                <li><a href="pintura.php">Pintura</a></li>
-                <li><a href="">Evento</a></li>
-                <li><a href="">Música</a></li>
-            </ul>
-        </nav>
-    </div>
-
-
+    <br>
     <div class="seleção">
             <label>Categoria:
                 <select name="categorias" id="categorias">
