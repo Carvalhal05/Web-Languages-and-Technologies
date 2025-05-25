@@ -21,30 +21,33 @@ $servicos = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body>
 
-    <?php login(); ?>
+    <?php header_freelancer(); ?>
+    <br>
 
     <main class="container_servicos">
         <h2>Meus Serviços</h2>
+        
 
         <?php if(count($servicos) > 0): ?>
             <div class="lista_servicos">
                 <?php foreach ($servicos as $servico): ?> 
-                    <div class= "dados">
-                        <h2><?= htmlspecialchars($servico['title']) ?> </h2>
-                        <p><?= htmlspecialchars($servico['description'])?> </p>
-                        <p>Preço: <?= $servico['price']?> €</p>
-                        <p>Prazo de Entrega: <?= $servico['delivery_time']?> dias</p>
+                    <article class= "product">
+                        <p><strong>Título: </strong><?= htmlspecialchars($servico['title']) ?> </p>
+                        <p><strong>Descrição: </strong><?= htmlspecialchars($servico['description'])?> </p>
+                        <p><strong>Preço: </strong><?= number_format($servico['price'],2, ',','.')?> €</p>
+                        <p><strong>Categoria: </strong> <?= htmlspecialchars($service['category_name']) ?></p>
+                        <p><strong>Prazo Limite: </strong><?= htmlspecialchars($servico['delivery_time'])?> dias</p>
 
-                        <div class="actions">
-                            <a href="editar_servico.php?id=<?= $servico['id'] ?> ">Editar Serviço</a>
-                            <a href="apagar_servico.php?id=<?= $servico['id'] ?> ">Apagar Serviço</a>
+                        <div style="actions">
+                            <a class="buttonSubmit" href="editar_servico.php?id=<?= $servico['id'] ?> "><i class="fas fa-edit"></i></a>
+                            <a class="buttonSubmit" href="apagar_servico.php?id=<?= $servico['id'] ?> "><i class="fas fa-trash-alt"></i></a>
                         </div>
-                    </div>
+                    </article>
                 <?php endforeach; ?>
+            </div>
         <?php else: ?>
             <p>Ainda não tens serviços! <a href="criar_servico.php">Cria um agora</a>!</p>
         <?php endif; ?>
-
     </main>
 </body>
 </html>

@@ -44,6 +44,25 @@
     }
 ?>
 
+<?php 
+    function header_freelancer(){
+?>
+    <div class="topo">
+    <h1>ArtSpace</h1>
+
+    <a class="link" href="home.php"><i class="fas fa-home"></i></a>
+
+    <a class="link" href="criar_servico.php"><i class="fas fa-plus"></i></a>
+    <a class="link" href="minhas_encomendas.php"><i class="fas fa-clipboard-list"></i></a>
+    <a class="link" href="conta.php"><i class="fas fa-user"></i></a>
+    <a class="link" href="logout.php"><i class="fas fa-sign-out-alt"></i></a>
+    
+    </div>
+<?php
+    }
+?>
+
+
 <?php
 
     function filtrar_categorias(){
