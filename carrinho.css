@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 20px;
+    background-color: white;
+    color: black;
+}
+
+.carrinho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background-color: #fef6e4;
+    border: 1px solid #f3c652;
+    border-radius: 7px;
+    padding: 20px 25px;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+    margin-top: 40px; /* Ajuste o valor conforme desejar */
+    box-shadow: 0 2px 5px rgba(243, 198, 82, 0.3);
+}
+
+.esquerda {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+.listadocarrinho {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.itemdentrodocarrinho {
+    background-color: #fffbf1;
+    border: 1.5px solid #f3c65288;
+    border-radius: 7px;
+    padding: 15px;
+    box-shadow: 0 1px 4px rgba(243, 198, 82, 0.3);
+}
+
+.itemdentrodocarrinho p {
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: black;
+}
+
+.direita {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #fef6e4;
+    border: 1px solid #f3c652aa;
+    border-radius: 7px;
+    padding: 20px;
+    box-shadow: 0 1px 5px rgba(243, 198, 82, 0.2);
+}
+
+.direta h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.direita p {
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+}
+
+
+.btn {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn button {
+    background-color: #f3c652;
+    border: 1px solid #e0b84f;
+    padding: 10px 20px;
+    border-radius: 6px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn button:hover {
+    background-color: #e0b84f;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}

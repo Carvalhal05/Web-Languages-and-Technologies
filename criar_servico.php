@@ -2,7 +2,7 @@
 
 session_start();
 include_once('register.php');
-include_once('funções.php');
+include_once('funcoes.php');
 
 if(!isset($_SESSION['user_id']) || $_SESSION['is_freelancer'] != 1){
     header("Location: login.php");

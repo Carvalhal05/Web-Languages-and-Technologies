@@ -1,7 +1,7 @@
 <?php
     session_start();
     include_once('register.php');
-    include_once('funções.php');
+    include_once('funcoes.php');
 
     $services = filtrar_categorias_preco_rating('', null, null, null);
 
@@ -59,6 +59,10 @@
             <?php foreach($services as $service): ?>  
 
                 <article class="product">
+                    <?php if (!empty($service['media_path'])): ?>
+                        <img src="<?= htmlspecialchars($service['media']) ?>" alt="<?= htmlspecialchars($service['title']) ?>" style="max-width: 200px;">
+                    <?php endif; ?>
+
                     <p><strong>Título:</strong> <?= htmlspecialchars($service['title']) ?></p>
                     <p><strong>Descrição:</strong> <?= htmlspecialchars($service['description']) ?></p>
                     <p><strong>Categoria:</strong> <?= htmlspecialchars($service['category_name']) ?></p>

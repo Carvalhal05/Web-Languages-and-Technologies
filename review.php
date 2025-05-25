@@ -1,7 +1,7 @@
 <?php
     session_start();
     include_once('register.php');
-    include_once('funções.php');
+    include_once('funcoes.php');
     if (!isset($_SESSION['user_id'])) {
         header('Location: login.php');
         exit;
@@ -27,6 +27,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Enviar Avaliação</title>
+    <?php head_pages(); ?>
 </head>
 <body>
     <h1>Enviar Avaliação para Pedido #<?= htmlspecialchars($order_id) ?></h1>
