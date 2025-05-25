@@ -1,6 +1,7 @@
 <?php
     session_start();
     include_once('register.php');
+    include_once('funções.php');
     include_once('administrar_carrinho.php');
     $user_id = $_SESSION['user_id'];
     $stmt = $db->prepare("
@@ -27,9 +28,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <?php head_pages(); ?>
 </head>
 <body>
-
+    <?php login(); ?> 
     <div class="carrinho">
         <h1>Shopping Cart</h1>
         <div class="listadocarrinho">
