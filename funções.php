@@ -70,7 +70,7 @@
         $db = new PDO('sqlite:db.db');
 
         $sql = "
-            SELECT Services.id, Services.title, Services.description, Categories.name as category_name, Users.name as freelancer_name, Services.price,
+            SELECT Services.id, Services.title, Services.description, Services.delivery_time, Categories.name as category_name, Users.name as freelancer_name, Services.price,
             AVG(Reviews.rating) as avg_rating
             FROM Services
             JOIN Categories ON Services.category_id = Categories.id
@@ -93,7 +93,7 @@
         $sql .= " GROUP BY Services.id";
         
          if (is_numeric($rating)) {
-            $sql .= " HAVING avg_rating >= :rating";
+            $sql .= " HAVING (avg_rating IS NOT NULL AND avg_rating >= :rating";
         }
 
         $stmt = $db->prepare($sql);

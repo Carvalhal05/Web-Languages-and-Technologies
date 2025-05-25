@@ -84,7 +84,7 @@ body{
 .container_servicos h2{
     color:black;
     font-size: 30px;
-    margin-bottom: 15px;;
+    margin-bottom: 15px;
 }
 
 .lista_servicos{
@@ -92,6 +92,8 @@ body{
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 20px;
 }
+
+
 
 .product{
     padding: 15px;
@@ -103,6 +105,31 @@ body{
 }
 
 .product p{
-    font-size: 15px;
+    font-size: 16px;
+    margin-bottom: 7px ;
+}
 
+.product:hover {
+    box-shadow: 0 4px 15px rgba(240, 203, 18, 0.4);
+}
+
+.product p strong{
+    color: #362c00;
+}
+
+.product button {
+    background-color: #f3c652;
+    color: #4b3c00;
+    width: 100%;
+    border: none;
+    padding: 11px;
+    font-size: 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.product button:hover{
+    background-color: #eea60a;
+    color: black;
 }
