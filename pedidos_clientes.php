@@ -1,7 +1,7 @@
 <?php
     session_start();
     include_once('register.php');
-    include_once('funções.php');
+    include_once('funcoes.php');
     $status = isset($_GET['status']) ? $_GET['status']: null;
     $status = ucfirst(strtolower($status));
     $client_id = $_SESSION['user_id'];

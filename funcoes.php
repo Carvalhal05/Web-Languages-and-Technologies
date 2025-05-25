@@ -20,8 +20,11 @@
         <h1>ArtSpace</h1>
 
         <?php if (isset($_SESSION['user_name'])): ?>
-
             <a class="link" href="home.php"><i class="fas fa-home"></i></a>
+
+            <?php if(isset($_SESSION['is_admin']) && $_SESSION['is_admin'] == 1): ?>
+                <a class="link" href="admin.php">Admin</a>
+            <?php endif; ?>
 
             <?php if (isset($_SESSION['is_freelancer']) && $_SESSION['is_freelancer'] == 1): ?>
                 <a class="link" href="meus_servicos.php">Freelancer</a>
@@ -43,6 +46,25 @@
 <?php
     }
 ?>
+
+<?php 
+    function header_freelancer(){
+?>
+    <div class="topo">
+    <h1>ArtSpace</h1>
+
+    <a class="link" href="home.php"><i class="fas fa-home"></i></a>
+
+    <a class="link" href="criar_servico.php"><i class="fas fa-plus"></i></a>
+    <a class="link" href="minhas_encomendas.php"><i class="fas fa-clipboard-list"></i></a>
+    <a class="link" href="conta.php"><i class="fas fa-user"></i></a>
+    <a class="link" href="logout.php"><i class="fas fa-sign-out-alt"></i></a>
+    
+    </div>
+<?php
+    }
+?>
+
 
 <?php
 
@@ -69,15 +91,21 @@
     function filtrar_categorias_preco_rating($categoria, $preco_min, $preco_max, $rating) {
         $db = new PDO('sqlite:db.db');
 
+        $user_id = $_SESSION['user_id'];
+
         $sql = "
-            SELECT Services.id, Services.title, Services.description, Categories.name as category_name, Users.name as freelancer_name, Services.price,
-            AVG(Reviews.rating) as avg_rating
+            SELECT Services.*, Categories.name AS category_name, Users.name AS freelancer_name, Services.media_path as media,
+            ROUND(Reviews.rating) AS avg_rating
             FROM Services
             JOIN Categories ON Services.category_id = Categories.id
             JOIN Users ON Services.freelancer_id = Users.id
             LEFT JOIN Orders ON Reviews.order_id = Orders.id
             WHERE 1=1
         ";
+
+        if (!is_null($user_id)) {
+            $sql .= " AND Services.freelancer_id != :user_id";
+        }
 
         if (trim($categoria) !== "") {
             $sql .= " AND Categories.name = :categoria COLLATE NOCASE";
@@ -93,11 +121,14 @@
         $sql .= " GROUP BY Services.id";
         
          if (is_numeric($rating)) {
-            $sql .= " HAVING avg_rating >= :rating";
+            $sql .= " HAVING (avg_rating IS NOT NULL AND avg_rating >= :rating";
         }
 
         $stmt = $db->prepare($sql);
 
+        if (!is_null($user_id)) {
+            $stmt->bindValue(':user_id', $user_id, PDO::PARAM_INT);
+        }
         if (trim($categoria) !== "") {
             $stmt->bindValue(':categoria', $categoria, PDO::PARAM_STR);
         }

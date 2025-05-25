@@ -2,7 +2,7 @@ let categoriaSelect = document.querySelector("#categorias");
 let precoMinInput = document.querySelector("#preco_min");
 let precoMaxInput = document.querySelector("#preco_max");
 let ratingMinSelect = document.querySelector("#rating_min");
-let container = document.querySelector(".filtro");
+let container = document.querySelector(".lista_servicos");
 
 function Filtro() {
     let categoriaNome = categoriaSelect.value;
@@ -31,7 +31,8 @@ function Filtro() {
                         <p><strong>Categoria:</strong> ${item.category_name}</p>
                         <p><strong>Freelancer:</strong> ${item.freelancer_name}</p>
                         <p><strong>Preço:</strong> ${item.price} €</p>
-                        <p><strong>Avaliação Média:</strong> ${item.avg_rating}</p>
+                        <p><strong>Entrega:</strong> ${item.delivery_time} dias</p>
+                        <p><strong>Avaliação Média:</strong> ${item.avg_rating !== null ? item.avg_rating.toFixed(1) : 'Sem avaliações'}</p>
                         <form method="POST" action="administrar_carrinho.php">
                             <input type="hidden" name="action" value="adicionar">
                             <input type="hidden" name="service_id" value="${item.id}">

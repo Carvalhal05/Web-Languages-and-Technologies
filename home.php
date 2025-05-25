@@ -1,7 +1,7 @@
 <?php
     session_start();
     include_once('register.php');
-    include_once('funções.php');
+    include_once('funcoes.php');
 
     $services = filtrar_categorias_preco_rating('', null, null, null);
 
@@ -60,14 +60,16 @@
 
                 <article class="product">
                     <?php if (!empty($service['media_path'])): ?>
-                        <img src="<?= htmlspecialchars($servico['media_path']) ?>" alt="<?= htmlspecialchars($servico['title']) ?>" style="max-width: 200px;">
+
+                        <img src="<?= htmlspecialchars($service['media']) ?>" alt="<?= htmlspecialchars($service['title']) ?>" style="max-width: 200px;">
                     <?php endif; ?>
+
                     <p><strong>Título:</strong> <?= htmlspecialchars($service['title']) ?></p>
                     <p><strong>Descrição:</strong> <?= htmlspecialchars($service['description']) ?></p>
                     <p><strong>Categoria:</strong> <?= htmlspecialchars($service['category_name']) ?></p>
                     <p><strong>Freelancer:</strong> <?= htmlspecialchars($service['freelancer_name']) ?></p>
                     <p><strong>Preço:</strong> <?= number_format($service['price'], 2, ',', '.') ?> €</p>
-                    <p><strong>Entrega:</strong> <?= htmlspecialchars($service['delivery_time']) ?> dias</p>
+                    <p><strong>Prazo Limite:</strong> <?= htmlspecialchars($service['delivery_time']) ?> dias</p>
                     <p><strong>Avaliação média:</strong> <?= isset($service['avg_rating']) ? $service['avg_rating'] : 'Sem avaliações' ?></p>
                     <form method="POST" action="administrar_carrinho.php">
                         <input type="hidden" name="action" value="adicionar">

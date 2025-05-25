@@ -1,5 +1,6 @@
 <?php
-    include_once("funções.php");
+    session_start();
+    include_once("funcoes.php");
     header("Content-Type: application/json");
 
     $categoria = $_POST['categoria'] ?? '';

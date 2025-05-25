@@ -2,6 +2,7 @@
 
 session_start();
 include_once('register.php');
+include_once('funcoes.php');
 
 if(!isset($_SESSION['user_id']) || $_SESSION['is_freelancer'] != 1){
     header("Location: login.php");
@@ -14,15 +15,18 @@ $categorias = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <!DOCTYPE html>
 <html lang="pt">
+
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Criar Serviço</title>
         <link rel="icon" type="image/jpg" href="logo.jpg">
         <link rel="stylesheet" href="style.css">
+
     </head>
 
     <body>
+
         <a href="meus_servicos.php" class="voltar">&#8592;</a>
 
         <div class="box">
