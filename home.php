@@ -59,8 +59,8 @@
             <?php foreach($services as $service): ?>  
 
                 <article class="product">
-                    <?php if (!empty($service['media'])): ?>
 
+                    <?php if (!empty($service['media'])): ?>
                         <img src="<?= htmlspecialchars($service['media']) ?>" alt="<?= htmlspecialchars($service['title']) ?>" style="max-width: 200px;">
                     <?php endif; ?>
 
@@ -70,8 +70,7 @@
                     <p><strong>Freelancer:</strong> <?= htmlspecialchars($service['freelancer_name']) ?></p>
                     <p><strong>Preço:</strong> <?= number_format($service['price'], 2, ',', '.') ?> €</p>
                     <p><strong>Prazo Limite:</strong> <?= htmlspecialchars($service['delivery_time']) ?> dias</p>
-                    <p><strong>Avaliação média:</strong> <?= isset($service['avg_rating']) ? $service['avg_rating'] : 'Sem avaliações' ?></p>
-                    <form method="POST" action="administrar_carrinho.php">
+                    <p><strong>Avaliação média:</strong> <?= isset($service['avg_rating']) ? $service['avg_rating'] : 'Sem avaliações' ?></p>                    <form method="POST" action="administrar_carrinho.php">
                         <input type="hidden" name="action" value="adicionar">
                         <input type="hidden" name="service_id" value="<?= $service['id'] ?>">
                         <button type="submit">Adicionar ao Carrinho</button>

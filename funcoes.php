@@ -72,7 +72,7 @@
 
         $db = new PDO('sqlite:db.db');
         $stmt = $db->prepare("
-            SELECT Services.id, Services.title, Services.description, Categories.name as category_name, Users.name as freelancer_name, Services.price,
+            SELECT Services.id, Services.title, Services.description, Categories.name as category_name, Users.name as freelancer_name, Services.price, Services.media_path as media
             AVG(Reviews.rating) as avg_rating
             FROM Services
             JOIN Categories ON Services.category_id = Categories.id
@@ -95,7 +95,7 @@
 
         $sql = "
             SELECT Services.*, Categories.name AS category_name, Users.name AS freelancer_name, Services.media_path as media,
-            ROUND(AVG(Reviews.rating),1) AS avg_rating
+            ROUND(AVG(Reviews.rating), 1) AS avg_rating
             FROM Services
             JOIN Categories ON Services.category_id = Categories.id
             JOIN Users ON Services.freelancer_id = Users.id
@@ -121,7 +121,7 @@
         $sql .= " GROUP BY Services.id";
         
          if (is_numeric($rating)) {
-            $sql .= " HAVING avg_rating IS NOT NULL AND avg_rating >= :rating";
+            $sql .= " HAVING CAST(ROUND(AVG(Reviews.rating), 0) AS INTEGER) >= :rating";
         }
 
         $stmt = $db->prepare($sql);
@@ -140,6 +140,7 @@
         }
         if (is_numeric($rating)) {
             $stmt->bindValue(':rating', $rating);
+            $stmt->bindValue(':rating', $rating, PDO::PARAM_INT);
         }
 
         $stmt->execute();

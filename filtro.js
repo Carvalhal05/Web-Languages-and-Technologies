@@ -26,6 +26,7 @@ function Filtro() {
             for (item of response) {
                 out += `
                     <div class="product">
+                        <img src="${item.media}" alt="Imagem do serviço ${item.title}" class="service-image" />
                         <p><strong>Título:</strong> ${item.title}</p>
                         <p><strong>Descrição:</strong> ${item.description}</p>
                         <p><strong>Categoria:</strong> ${item.category_name}</p>
