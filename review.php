@@ -31,9 +31,10 @@
     <meta charset="UTF-8">
     <title>Enviar Avaliação</title>
     <?php head_pages(); ?>
+    <link rel="stylesheet" href="review.css"> 
 </head>
 <body>
-    <h1>Enviar Avaliação para Pedido #<?= htmlspecialchars($service_id) ?></h1>
+    <h1>Enviar Avaliação para Pedido<?= htmlspecialchars($service_id) ?></h1>
 
     <form method="POST" action="">
         <label for="rating">Avaliação (1 a 5 estrelas):</label>

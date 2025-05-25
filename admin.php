@@ -35,9 +35,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <?php head_pages();?>
+    <link rel="stylesheet" href="admin.css"> 
 </head>
     <body>
         <?php login();?>
+        <br>
         <?php foreach($users as $user): ?>
             <form action="admin.php" method="post" class="Users">
                 <input type="hidden" name="id" value="<?= htmlspecialchars($user['id']) ?>">
