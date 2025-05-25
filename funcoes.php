@@ -95,7 +95,7 @@
 
         $sql = "
             SELECT Services.*, Categories.name AS category_name, Users.name AS freelancer_name, Services.media_path as media,
-            ROUND(AVG(Reviews.rating), 1) AS avg_rating
+            ROUND(AVG(Reviews.rating), 0) AS avg_rating
             FROM Services
             JOIN Categories ON Services.category_id = Categories.id
             JOIN Users ON Services.freelancer_id = Users.id
