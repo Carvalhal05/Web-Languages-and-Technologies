@@ -59,6 +59,9 @@
             <?php foreach($services as $service): ?>  
 
                 <article class="product">
+                    <?php if (!empty($service['media_path'])): ?>
+                        <img src="<?= htmlspecialchars($servico['media_path']) ?>" alt="<?= htmlspecialchars($servico['title']) ?>" style="max-width: 200px;">
+                    <?php endif; ?>
                     <p><strong>Título:</strong> <?= htmlspecialchars($service['title']) ?></p>
                     <p><strong>Descrição:</strong> <?= htmlspecialchars($service['description']) ?></p>
                     <p><strong>Categoria:</strong> <?= htmlspecialchars($service['category_name']) ?></p>

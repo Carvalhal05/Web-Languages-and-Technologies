@@ -55,7 +55,7 @@
             FROM Services
             JOIN Categories ON Services.category_id = Categories.id
             JOIN Users ON Services.freelancer_id = Users.id
-            LEFT JOIN Reviews ON Reviews.service_id = Services.id
+            LEFT JOIN Reviews ON Reviews.order_id = Services.id
             GROUP BY Services.id
             ");
         $stmt->execute();
@@ -75,7 +75,7 @@
             FROM Services
             JOIN Categories ON Services.category_id = Categories.id
             JOIN Users ON Services.freelancer_id = Users.id
-            LEFT JOIN Reviews ON Reviews.service_id = Services.id
+            LEFT JOIN Orders ON Reviews.order_id = Orders.id
             WHERE 1=1
         ";
 
