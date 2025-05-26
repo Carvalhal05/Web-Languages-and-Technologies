@@ -1,0 +1,71 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html{
+    font-family: sans-serif;
+    height: 100%;
+}
+
+.landing {
+    background-image: url('../images/pagina.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+.overlanding {
+    background-color: rgb(0,0,0,0.6);
+    height: 100%;
+    width: 100%;
+    position: absolute;
+}
+
+.buttons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.btn{
+    padding: 10px 18px;
+    background-color: #da963f;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+
+}
+
+.btn:hover {
+    outline: 3px solid #804b04;
+    outline-offset: 0.5px;
+    cursor: pointer;
+}
+
+.footer {
+    margin-top: 10px;
+    background-color: #f3c652;
+    color: #362c00;
+    text-align: center;
+    padding: 10px;
+    border-top: 2px solid #e0b84f;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+}
+
+.footer a {
+    color: #362c00;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
